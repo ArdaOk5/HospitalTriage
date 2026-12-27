@@ -7,6 +7,8 @@ PASS  6 unknown ID is not found
 PASS  7 own heap gives same order as algs4 MinPQ, N=10
 PASS  7 own heap gives same order as algs4 MinPQ, N=1000
 PASS  7 own heap gives same order as algs4 MinPQ, N=100000
+PASS  10 MaxPQ longest waits are sorted
+PASS  11 empty longest-wait report
 ALL TESTS PASSED
 
 PRIORITY QUEUE
@@ -27,7 +29,7 @@ Urgency  Patients  Avg wait  Max wait
 
 Insert N + remove N, average of 5 runs (ms)
         N   Own heap  algs4 MinPQ  FIFO Queue
-     1000       0.34         0.35        0.01
-    10000       4.26         4.82        0.08
-   100000      52.36        55.09        1.54
-  1000000     714.05       660.75       17.64
+     1000       0.24         0.23        0.06
+    10000       4.11         4.69        0.07
+   100000      57.82        68.87        1.25
+  1000000    1483.05      1622.12       56.81

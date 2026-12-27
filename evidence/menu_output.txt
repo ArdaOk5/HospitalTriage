@@ -1,0 +1,44 @@
+
+--- HOSPITAL (minute 0) ---
+1) Start a new shift from data/patients.csv
+2) Register patient
+3) Treat next patient
+4) Show waiting list
+5) Find patient by ID
+6) Treat everyone and show report
+0) Exit
+Choice: New shift started
+
+--- HOSPITAL (minute 0) ---
+1) Start a new shift from data/patients.csv
+2) Register patient
+3) Treat next patient
+4) Show waiting list
+5) Find patient by ID
+6) Treat everyone and show report
+0) Exit
+Choice: 
+END OF SHIFT REPORT
+Urgency  Patients  Avg wait  Max wait
+      1        20       3.3         9
+      2        26       6.3        19
+      3        20      14.2        62
+      4        27      73.9       197
+      5        27     551.7       841
+
+Longest waits:
+#14 Sara       urgency=5 arrival=104 TREATED (waited 841 min)
+#23 Mila       urgency=5 arrival=176 TREATED (waited 799 min)
+#22 Marko      urgency=5 arrival=167 TREATED (waited 798 min)
+#25 Ivan       urgency=5 arrival=188 TREATED (waited 797 min)
+#21 Emir       urgency=5 arrival=163 TREATED (waited 792 min)
+
+--- HOSPITAL (minute 1205) ---
+1) Start a new shift from data/patients.csv
+2) Register patient
+3) Treat next patient
+4) Show waiting list
+5) Find patient by ID
+6) Treat everyone and show report
+0) Exit
+Choice: 

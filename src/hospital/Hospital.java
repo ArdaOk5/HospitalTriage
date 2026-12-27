@@ -1,6 +1,7 @@
 package hospital;
 
 import edu.princeton.cs.algs4.MergeX;
+import edu.princeton.cs.algs4.MaxPQ;
 import edu.princeton.cs.algs4.Queue;
 import edu.princeton.cs.algs4.SeparateChainingHashST;
 
@@ -60,12 +61,16 @@ public class Hospital {
         return list;
     }
 
-    /** Treated patients, longest wait first. */
+    /** Treated patients, longest wait first, using algs4 MaxPQ. */
     public Patient[] longestWaits() {
+        // Larger waiting times come first. For a tie, use the smaller ID.
+        Comparator<Patient> byWait = Comparator.comparingInt(Patient::waitingTime)
+                .thenComparing(Comparator.comparingInt((Patient p) -> p.id).reversed());
+        MaxPQ<Patient> longest = new MaxPQ<>(byWait);
+        for (Patient p : treated) longest.insert(p);
+
         Patient[] list = new Patient[treated.size()];
-        int i = 0;
-        for (Patient p : treated) list[i++] = p;
-        MergeX.sort(list, Comparator.comparingInt(Patient::waitingTime).reversed());
+        for (int i = 0; i < list.length; i++) list[i] = longest.delMax();
         return list;
     }
 

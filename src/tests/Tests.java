@@ -35,6 +35,19 @@ public class Tests {
         for (int n : new int[]{10, 1000, 100000})
             run("7 own heap gives same order as algs4 MinPQ, N=" + n, () -> sameAsAlgs4(n));
 
+        run("10 MaxPQ longest waits are sorted", () -> {
+            Hospital h = new Hospital();
+            h.register(1, "Ana", 1);
+            h.register(2, "Marko", 2);
+            h.register(3, "Elena", 3);
+            while (h.treatNext() != null) { }
+            Patient[] waits = h.longestWaits();
+            return waits.length == 3 && waits[0].id == 3 && waits[0].waitingTime() == 20
+                    && waits[1].id == 2 && waits[1].waitingTime() == 10
+                    && waits[2].id == 1 && waits[2].waitingTime() == 0;
+        });
+        run("11 empty longest-wait report", () -> new Hospital().longestWaits().length == 0);
+
         System.out.println(failed == 0 ? "ALL TESTS PASSED" : failed + " TEST(S) FAILED");
     }
 
