@@ -1,0 +1,33 @@
+PASS  1 urgent patient goes first
+PASS  2 same urgency: earlier arrival goes first
+PASS  3 empty hospital returns null
+PASS  4 invalid urgency is rejected
+PASS  5 duplicate ID is rejected
+PASS  6 unknown ID is not found
+PASS  7 own heap gives same order as algs4 MinPQ, N=10
+PASS  7 own heap gives same order as algs4 MinPQ, N=1000
+PASS  7 own heap gives same order as algs4 MinPQ, N=100000
+ALL TESTS PASSED
+
+PRIORITY QUEUE
+Urgency  Patients  Avg wait  Max wait
+      1        20       3.3         9
+      2        26       6.3        19
+      3        20      14.2        62
+      4        27      73.9       197
+      5        27     551.7       841
+
+FIFO QUEUE
+Urgency  Patients  Avg wait  Max wait
+      1        20     157.8       268
+      2        26     142.8       292
+      3        20     128.7       299
+      4        27     142.8       290
+      5        27     152.1       298
+
+Insert N + remove N, average of 5 runs (ms)
+        N   Own heap  algs4 MinPQ  FIFO Queue
+     1000       0.34         0.35        0.01
+    10000       4.26         4.82        0.08
+   100000      52.36        55.09        1.54
+  1000000     714.05       660.75       17.64
